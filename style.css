@@ -1,0 +1,463 @@
+/* ================= GLOBAL ================= */
+* {
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    margin: 0;
+    background: #0f1220;
+    color: #fff;
+}
+
+.store {
+    display: flex;
+    height: 100vh;
+}
+
+/* ================= SIDEBAR ================= */
+.sidebar {
+    width: 220px;
+    background: #15182b;
+    padding: 20px;
+}
+
+.sidebar h2 {
+    margin-bottom: 20px;
+}
+
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar li {
+    padding: 12px;
+    cursor: pointer;
+    border-radius: 8px;
+}
+
+.sidebar li:hover {
+    background: #23275a;
+}
+
+/* ================= CONTENT ================= */
+.content {
+    flex: 1;
+    padding: 30px;
+    overflow-y: auto;
+}
+
+.category {
+    display: none;
+}
+
+.category.active {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.category h1 {
+    width: 100%;
+}
+
+/* ================= ITEMS ================= */
+.item {
+    background: #1c1f3a;
+    padding: 20px;
+    border-radius: 12px;
+    width: 320px;
+}
+
+.item h3 {
+    margin-top: 0;
+}
+
+.item span {
+    display: block;
+    margin: 10px 0;
+    font-weight: bold;
+}
+
+.item-image {
+    width: 100%;
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+
+.item-image {
+    width: 100%;
+    max-width: 180px;
+    display: block;
+    margin: 0 auto 12px auto;
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+/* ================= BUTTONS ================= */
+button {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 20px;
+    background: #ff8c1a;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* ================= SELECT ================= */
+select {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 10px;
+    border: none;
+    background: #23275a;
+    color: #fff;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* ================= GIFT ================= */
+.gift-box {
+    margin: 10px 0;
+    font-size: 14px;
+}
+
+.gift-box label {
+    cursor: pointer;
+}
+
+.gift-input {
+    width: 100%;
+    margin-top: 8px;
+    padding: 8px;
+    border-radius: 8px;
+    border: none;
+    background: #23275a;
+    color: white;
+}
+
+/* ================= HOME ================= */
+.home-box {
+    background: #1c1f3a;
+    padding: 25px;
+    border-radius: 14px;
+    margin-bottom: 20px;
+    max-width: 600px;
+}
+
+.home-box p {
+    line-height: 1.8;
+}
+
+.discord-btn {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 12px 20px;
+    background: #5865F2;
+    color: white;
+    text-decoration: none;
+    border-radius: 25px;
+    font-weight: bold;
+}
+
+.discord-btn:hover {
+    opacity: 0.9;
+}
+
+/* ================= UNBAN ================= */
+.unban-grid {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.unban-card {
+    background: #141726;
+    border-radius: 14px;
+    padding: 20px;
+    width: 260px;
+    text-align: center;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+}
+
+.unban-header {
+    border: 2px solid #f5c400;
+    border-radius: 10px;
+    padding: 12px;
+    color: red;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.unban-card h3 {
+    margin: 15px 0;
+    font-size: 16px;
+}
+
+.unban-card .price {
+    display: block;
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+.unban-card.cheater {
+    border: 2px solid red;
+}
+
+/* ================= CART ================= */
+.cart {
+    width: 260px;
+    background: #15182b;
+    padding: 20px;
+    border-left: 2px solid #23275a;
+    display: flex;
+    flex-direction: column;
+}
+
+.cart h2 {
+    text-align: center;
+    margin-top: 0;
+}
+
+#cart-items {
+    flex: 1;
+    overflow-y: auto;
+    margin-bottom: 10px;
+}
+
+.cart-item {
+    background: #1c1f3a;
+    padding: 10px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    animation: popIn 0.25s ease;
+}
+
+.cart-item span {
+    display: block;
+    margin-top: 5px;
+    font-weight: bold;
+}
+
+/* REMOVE BUTTON */
+.remove-btn {
+    margin-top: 6px;
+    background: #c0392b;
+    color: white;
+    border-radius: 12px;
+    padding: 6px;
+    cursor: pointer;
+}
+
+/* TOTAL */
+.cart-total {
+    font-weight: bold;
+    text-align: center;
+    margin: 10px 0;
+}
+
+/* CHECKOUT */
+.checkout-btn {
+    padding: 12px;
+    border-radius: 20px;
+    background: #2ecc71;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* CLEAR CART */
+.clear-cart-btn {
+    margin-top: 8px;
+    padding: 10px;
+    border-radius: 20px;
+    background: #c0392b;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* ================= ANIMATION ================= */
+@keyframes popIn {
+    from {
+        transform: scale(0.9);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.payment-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.payment-box {
+    background: #1c1f3a;
+    padding: 25px;
+    border-radius: 14px;
+    width: 320px;
+    text-align: center;
+}
+
+.pay-btn {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    border-radius: 10px;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.paypal { background: #0070ba; color: white; }
+.bit { background: #2d8cff; color: white; }
+.cash { background: #2ecc71; color: white; }
+
+.close-btn {
+    margin-top: 10px;
+    background: transparent;
+    color: #aaa;
+    border: none;
+    cursor: pointer;
+}
+
+.payment-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.payment-box {
+    background: #111;
+    padding: 25px;
+    border-radius: 12px;
+    text-align: center;
+    color: white;
+    width: 300px;
+}
+
+.qr-image {
+    width: 220px;
+    margin: 15px 0;
+}
+
+.payment-box button {
+    margin-top: 10px;
+    padding: 10px;
+    width: 100%;
+    border: none;
+    border-radius: 8px;
+    background: #2f80ed;
+    color: white;
+    cursor: pointer;
+}
+
+.small-text {
+    font-size: 12px;
+    opacity: 0.8;
+}
+
+.trust-btn {
+    background: linear-gradient(135deg, #4f8cff, #6f6cff);
+    border: none;
+    color: white;
+    padding: 14px 22px;
+    font-size: 16px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.trust-section {
+    margin-top: 80px;
+    text-align: center;
+}
+
+.trust-percent {
+    font-size: 72px;
+    font-weight: bold;
+    color: #4f8cff;
+    margin: 20px 0 40px;
+}
+
+.admins {
+    display: flex;
+    gap: 30px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+}
+
+.admin-card {
+    background: #0f172a;
+    padding: 20px;
+    border-radius: 15px;
+    text-align: center;
+    width: 200px;
+}
+
+.admin-card img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #3b82f6;
+    margin-bottom: 10px;
+}
+
+.admin-card p {
+    color: white;
+    font-weight: bold;
+}
+
+.store-rating {
+    text-align: center;
+    margin: 20px 0;
+    background: rgba(255,255,255,0.05);
+    padding: 15px;
+    border-radius: 12px;
+}
+
+.stars span {
+    font-size: 30px;
+    cursor: pointer;
+    color: gray;
+}
+
+.stars span.active {
+    color: gold;
+}
+
+.rating-text {
+    font-size: 16px;
+    color: #fff;
+}
+
+.rating-text span {
+    font-size: 13px;
+    opacity: 0.8;
+}
+
+.happy-buyers {
+    margin-top: 40px;
+}
+
+.buyer {
+    background: rgba(255,255,255,0.05);
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
